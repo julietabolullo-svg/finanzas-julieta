@@ -2952,17 +2952,17 @@ function descargarFactura(id) {
 
   const filas = conceptos.map(c => `
     <tr>
-      <td class="fp-td">${c.descripcion || ''}</td>
-      <td class="fp-td fp-center">${c.unidades ?? 1}</td>
-      <td class="fp-td fp-right">${fmtN(c.precio_ud ?? 0)} €</td>
-      <td class="fp-td fp-right fp-bold">${fmtN(c.total ?? 0)} €</td>
+      <td>${c.descripcion || ''}</td>
+      <td class="c-center">${c.unidades ?? 1}</td>
+      <td class="c-right">${fmtN(c.precio_ud ?? 0)} €</td>
+      <td class="c-right c-bold">${fmtN(c.total ?? 0)} €</td>
     </tr>`).join('');
 
   const igicFila = f.iva_pct > 0
-    ? `<tr><td colspan="3" class="fp-tot-label">IGIC (${f.iva_pct}%)</td><td class="fp-tot-val">${fmtN(igicAmt)} €</td></tr>` : '';
+    ? `<tr><td class="tot-label">IGIC (${f.iva_pct}%)</td><td class="tot-val">${fmtN(igicAmt)} €</td></tr>` : '';
 
   const irpfFila = f.irpf_pct > 0
-    ? `<tr><td colspan="3" class="fp-tot-label fp-red">IRPF (−${f.irpf_pct}%)</td><td class="fp-tot-val fp-red">−${fmtN(irpfAmt)} €</td></tr>` : '';
+    ? `<tr><td class="tot-label tot-red">IRPF (−${f.irpf_pct}%)</td><td class="tot-val tot-red">−${fmtN(irpfAmt)} €</td></tr>` : '';
 
   const notasHtml = (f.notas || '').replace(/\n/g, '<br>');
 
@@ -3002,10 +3002,13 @@ function descargarFactura(id) {
   table { width:100%; border-collapse:collapse; margin:1rem 0; font-size:.85rem; }
   thead th { background:#1a1a1a; color:#fff; padding:8px 10px; font-weight:500; font-size:.72rem; text-transform:uppercase; }
   tbody td { padding:9px 10px; border-bottom:1px solid #eee; }
-  .totals { margin-left:auto; width:260px; border-collapse:collapse; margin-top:.5rem; }
+  .c-center { text-align:center; }
+  .c-right { text-align:right; white-space:nowrap; }
+  .c-bold { font-weight:700; }
+  .totals { margin-left:auto; width:300px; border-collapse:collapse; margin-top:.5rem; }
   .totals td { padding:5px 10px; }
-  .tot-label { text-align:right; color:#666; }
-  .tot-val { text-align:right; }
+  .tot-label { text-align:right; color:#666; white-space:nowrap; }
+  .tot-val { text-align:right; white-space:nowrap; }
   .tot-red { color:#c00; }
   .tot-final td { font-weight:700; font-size:1rem; border-top:2px solid #1a1a1a; padding-top:6px; }
   .notas { margin-top:1rem; padding:.8rem; background:#f9f9f9; border-left:3px solid #E8521A; font-size:.78rem; color:#555; line-height:1.5; }
