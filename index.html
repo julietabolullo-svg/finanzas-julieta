@@ -2681,8 +2681,19 @@ async function duplicarFactura(id) {
 }
 
 async function marcarPagada(id) {
+  const { data: facs, error: fe } = await db.from('facturas').select('numero,fecha,total,cliente_nombre').eq('id', id).limit(1);
+  if (fe || !facs?.length) { toast('Error leyendo factura', true); return; }
+  const f = facs[0];
+
   const { error } = await db.from('facturas').update({ estado: 'pagada' }).eq('id', id);
   if (error) { toast('Error: ' + error.message, true); return; }
+
+  const movDesc = `${f.numero} · ${f.cliente_nombre}`;
+  const { data: existing } = await db.from('movimientos').select('id').like('descripcion', f.numero + ' ·%').limit(1);
+  if (!existing || !existing.length) {
+    await db.from('movimientos').insert({ tipo: 'ingreso', bloque: 'empresa', fecha: f.fecha, importe: +parseFloat(f.total).toFixed(2), descripcion: movDesc });
+  }
+
   toast('Factura marcada como pagada ✓');
   loadFacturas();
   loadDashboard();
